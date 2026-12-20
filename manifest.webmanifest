@@ -1,0 +1,12 @@
+{
+  "name": "Kantin Sudut Rasa Polsri",
+  "short_name": "Sudut Rasa",
+  "description": "Pesan makanan kantin Polsri dengan cepat dan tanpa antre.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#fff7ed",
+  "theme_color": "#e8590c",
+  "lang": "id",
+  "icons": []
+}

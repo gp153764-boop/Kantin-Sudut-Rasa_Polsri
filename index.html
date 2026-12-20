@@ -1,0 +1,1970 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kantin Sudut Rasa Polsri - Pesan Cepat, Tanpa Antre</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#0F2E26">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="index.css">
+  <link rel="stylesheet" href="elemen.css">
+  <script src="firebase-config.js"></script>
+  <link rel="stylesheet" href="tema.css">
+  <link rel="stylesheet" href="kantin-ui.css">
+  <link rel="stylesheet" href="index-palette.css">
+  <link rel="stylesheet" href="tiket.css">
+  <script src="tiket.js"></script>
+  <script src="animasi.js"></script>
+  <style>
+    /* Login pembeli */
+    .akun-btn {
+      white-space: nowrap;
+      max-width: 150px;
+      overflow: hidden;
+      text-overflow: ellipsis
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 6px;
+      margin: 10px 0 4px;
+      background: rgba(127, 127, 127, .12);
+      padding: 4px;
+      border-radius: 12px
+    }
+
+    .auth-tabs button {
+      flex: 1;
+      border: 0;
+      background: transparent;
+      padding: 9px 10px;
+      border-radius: 9px;
+      font: inherit;
+      font-weight: 600;
+      cursor: pointer;
+      color: inherit;
+      opacity: .7
+    }
+
+    .auth-tabs button.on {
+      background: #fff;
+      color: #3a1713;
+      opacity: 1;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, .15)
+    }
+
+    .auth-err {
+      display: none;
+      margin-top: 10px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: #fee2e2;
+      color: #991b1b;
+      font-size: 13px
+    }
+
+    .auth-verify-note {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 13px
+    }
+
+    .auth-user {
+      text-align: center;
+      padding: 6px 0
+    }
+
+    .auth-user .av {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      margin: 6px auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      font-weight: 700;
+      background: #ffc21c;
+      color: #3a1713
+    }
+
+    .auth-link {
+      background: none;
+      border: 0;
+      padding: 0;
+      font: inherit;
+      font-size: 13px;
+      color: inherit;
+      opacity: .75;
+      text-decoration: underline;
+      cursor: pointer
+    }
+
+    .review-stars {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin: 12px 0
+    }
+
+    .review-stars button {
+      background: none;
+      color: #d1d5db;
+      font-size: 34px;
+      line-height: 1;
+      padding: 2px
+    }
+
+    .review-stars button.on {
+      color: #f59e0b
+    }
+
+    .public-reviews {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 18px
+    }
+
+    .review-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      flex-wrap: wrap
+    }
+
+    .review-head h3 {
+      margin: 0
+    }
+
+    .review-filter {
+      max-width: 220px
+    }
+
+    .review-summary {
+      display: grid;
+      grid-template-columns: 150px 1fr;
+      gap: 18px;
+      align-items: center;
+      padding: 14px;
+      border-radius: 14px;
+      background: #fff7ed;
+      margin-bottom: 14px
+    }
+
+    .review-score {
+      text-align: center;
+      border-right: 1px solid #fed7aa
+    }
+
+    .review-score strong {
+      display: block;
+      color: #ea580c;
+      font-size: 38px;
+      line-height: 1
+    }
+
+    .review-score span {
+      color: #f59e0b;
+      letter-spacing: 2px
+    }
+
+    .review-bars {
+      display: grid;
+      gap: 5px
+    }
+
+    .review-bar {
+      display: grid;
+      grid-template-columns: 18px 1fr 34px;
+      align-items: center;
+      gap: 8px;
+      color: #6b7280;
+      font-size: 12px
+    }
+
+    .review-bar i {
+      height: 7px;
+      border-radius: 99px;
+      background: #f59e0b
+    }
+
+    .review-bar-track {
+      height: 7px;
+      border-radius: 99px;
+      background: #fde4cf;
+      overflow: hidden
+    }
+
+    .review-list {
+      display: grid;
+      gap: 10px
+    }
+
+    .review-item {
+      display: grid;
+      grid-template-columns: 44px 1fr;
+      gap: 12px;
+      padding: 14px 0;
+      border-top: 1px solid #f3f4f6
+    }
+
+    .review-avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #ffedd5;
+      color: #c2410c;
+      font-weight: 800
+    }
+
+    .review-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap
+    }
+
+    .review-meta b {
+      font-size: 14px
+    }
+
+    .review-stars-public {
+      color: #f59e0b;
+      letter-spacing: 1px
+    }
+
+    .review-date,
+    .review-store-name {
+      color: #9ca3af;
+      font-size: 12px
+    }
+
+    .review-text {
+      margin-top: 7px;
+      color: #374151;
+      white-space: pre-wrap
+    }
+
+    @media (max-width: 560px) {
+      .review-summary {
+        grid-template-columns: 1fr
+      }
+
+      .review-score {
+        border-right: 0;
+        border-bottom: 1px solid #fed7aa;
+        padding-bottom: 10px
+      }
+
+      .review-filter {
+        max-width: none;
+        width: 100%
+      }
+    }
+  </style>
+</head>
+
+<body class="page-buyer">
+
+  <div class="warn" id="warn">⚠️ Firebase belum diatur. Isi <b>firebase-config.js</b> lalu muat ulang halaman (lihat
+    PANDUAN.md).</div>
+  <header class="atas">
+    <div class="nav">
+      <a class="logo" href="#beranda">🍽️ <span>Sudut<em>Rasa</em><small>Kantin Polsri</small></span></a>
+      <nav><a href="#beranda">Beranda</a><a href="#menu">Menu</a><a href="#toko">Toko</a><a href="#ulasan">Rating
+          Menu</a><a href="#cara">Cara
+          Pesan</a><a href="#faq">Bantuan</a></nav>
+      <button class="ikon" onclick="openOrders()" aria-label="Pesanan Saya" title="Pesanan Saya">📋<span class="badge"
+          id="ordCount">0</span></button>
+      <button class="ikon" onclick="openCart()" aria-label="Keranjang" title="Keranjang">🛒<span class="badge"
+          id="cartCount">0</span></button>
+      <button class="btn pri sm akun-btn" id="btnAkun" onclick="openAuth()"
+        aria-label="Masuk atau akun saya">Masuk</button>
+    </div>
+  </header>
+
+  <section class="depan" id="beranda">
+    <div class="wadah">
+      <div class="teks">
+        <span class="salam">Jangan sampai lapar!</span>
+        <h1>Jajan Kantin Polsri,<br>Tanpa Antre Panjang.</h1>
+        <p>Pesan dari ruang kuliah, pantau statusnya, lalu ambil sendiri atau minta diantar.</p>
+        <form class="cari" id="formCari">
+          <select id="cariKat" aria-label="Kategori">
+            <option value="Semua">Semua Kategori</option>
+          </select>
+          <input id="cariTeks" type="search" placeholder="Cari menu…" aria-label="Cari menu">
+          <button>Cari</button>
+        </form>
+        <div class="hitung"><span id="jamLabel">Kantin tutup dalam</span> <b id="jam">--:--:--</b></div>
+        <div class="andalan" id="andalan"></div>
+      </div>
+      <div class="gambar">
+        <img src="kantin.png" alt="Kantin Sudut Rasa Polsri" class="foto-kantin"
+          style="width:100%;height:auto;border-radius:20px;box-shadow:0 12px 30px rgba(0,0,0,.25);display:block">
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="judul" id="menu"><span>Menu Kami</span>
+      <h2>Jelajahi Menu <span id="menuOf"></span></h2>
+    </div>
+    <div class="tools sort-only">
+      <select id="sort" style="max-width:190px" onchange="state.sort=this.value;renderProducts()">
+        <option value="">Urutkan</option>
+        <option value="lo">Harga terendah</option>
+        <option value="hi">Harga tertinggi</option>
+        <option value="rt">Rating tertinggi</option>
+      </select>
+    </div>
+    <div class="menu-wrap">
+      <div class="cats" id="cats"></div>
+      <div class="grid" id="grid"></div>
+    </div>
+
+    <div class="sec" id="toko">
+      <h2>Toko di Kantin</h2>
+      <div class="stores" id="stores"></div>
+    </div>
+
+    <div class="sec" id="ulasan">
+      <h2>Rating Menu</h2>
+      <div class="public-reviews">
+        <div class="review-head">
+          <h3>Penilaian per menu</h3>
+          <select id="reviewFilter" class="review-filter" aria-label="Filter rating berdasarkan menu">
+            <option value="all">Semua Menu</option>
+          </select>
+        </div>
+        <div id="publicReviewSummary"></div>
+        <div id="publicReviewList" class="review-list"></div>
+      </div>
+    </div>
+
+    <div class="sec" id="cara">
+      <h2>Cara Pesan</h2>
+      <div class="langkah">
+        <div><i>🏪</i><b>Pilih Toko</b>Jelajahi toko dan menu yang tersedia.</div>
+        <div><i>🍛</i><b>Tambah Pesanan</b>Masukkan menu ke keranjang.</div>
+        <div><i>🧾</i><b>Checkout</b>Isi data, penerimaan, dan pembayaran.</div>
+        <div><i>🎫</i><b>Lacak & Ambil</b>Pantau status pesanan sampai selesai.</div>
+      </div>
+    </div>
+
+    <div class="sec faq" id="faq">
+      <h2>Pertanyaan Umum</h2>
+      <details>
+        <summary>Apakah harus punya akun?</summary>
+        <p>Kamu bebas melihat menu tanpa akun. Akun dengan email dan kata sandi hanya diperlukan saat checkout, supaya
+          pesananmu tersimpan dan bisa dilacak dari perangkat mana pun.</p>
+      </details>
+      <details>
+        <summary>Bagaimana cara membayar?</summary>
+        <p>Pilih QRIS saat checkout, scan kode yang ditampilkan, lalu tunggu konfirmasi mutasi dari admin.</p>
+      </details>
+      <details>
+        <summary>Bisakah pesan dari beberapa toko sekaligus?</summary>
+        <p>Bisa. Pesanan akan dipisah per toko, masing-masing dengan nomor sendiri.</p>
+      </details>
+      <details>
+        <summary>Bagaimana cara melacak pesanan?</summary>
+        <p>Klik “Pesanan Saya” di bagian atas. Statusnya diperbarui otomatis.</p>
+      </details>
+      <details>
+        <summary>Apakah bisa diantar?</summary>
+        <p>Bisa, khusus ke meja di kantin. Pilih “Antar ke meja” saat checkout, lalu pilih nomor mejamu (Meja 1–30 atau
+          Meja VIP 1–10).</p>
+      </details>
+    </div>
+  </main>
+
+  <footer>
+    <div class="foot">
+      <div>
+        <h4>🍽️ Kantin Sudut Rasa</h4>Pesan makanan kantin Politeknik Negeri Sriwijaya, Palembang, secara online.
+        Praktis dan tanpa antre.
+      </div>
+      <div>
+        <h4>Layanan</h4>Status Pesanan<br>Bantuan &amp; FAQ
+      </div>
+      <div>
+        <h4>Pembayaran</h4>Metode yang tersedia ditampilkan oleh setiap toko saat checkout.
+      </div>
+      <div>
+        <h4>Hubungi Pengelola</h4><a href="#" style="color:#fdba74" onclick="waContact();return false">💬 WhatsApp
+          Kantin</a>
+      </div>
+    </div>
+    <div class="copy">© 2026 Kantin Sudut Rasa Polsri. Semua hak dilindungi.</div>
+  </footer>
+
+  <button class="keatas" id="keAtas" aria-label="Kembali ke atas">↑</button>
+  <button class="fab" onclick="toggleChat()">💬 Bantuan</button>
+  <div class="toast" id="toast"></div>
+
+  <!-- Masuk / Akun -->
+  <div class="ov" id="authM">
+    <div class="box">
+      <button class="close" onclick="closeAuth()" aria-label="Tutup">×</button>
+      <div id="authGuest">
+        <h3>👤 Masuk ke Akunmu</h3>
+        <div class="sub" id="authSub">Masuk untuk checkout dan melacak pesanan dari perangkat mana pun.</div>
+        <div id="authCredentials">
+          <div class="auth-tabs" role="tablist">
+            <button type="button" id="tabMasuk" class="on" role="tab" onclick="setAuthMode('masuk')">Masuk</button>
+            <button type="button" id="tabDaftar" role="tab" onclick="setAuthMode('daftar')">Daftar</button>
+          </div>
+          <form onsubmit="submitAuth(event)">
+            <div id="authNameWrap" style="display:none"><label>Nama Lengkap</label><input id="authName"
+                autocomplete="name" placeholder="Nama yang tampil di pesanan"></div>
+            <label>Email</label><input id="authEmail" type="email" required autocomplete="email"
+              placeholder="nama@email.com">
+            <label>Kata Sandi</label><input id="authPass" type="password" required minlength="6"
+              autocomplete="current-password" placeholder="Minimal 6 karakter">
+            <div class="auth-err" id="authErr" role="alert"></div>
+            <button class="btn pri" id="authBtn" style="width:100%;margin-top:14px">Masuk</button>
+          </form>
+          <div style="text-align:center;margin-top:12px"><button type="button" class="auth-link" id="authLupa"
+              onclick="resetPass()">Lupa kata sandi?</button></div>
+        </div>
+      </div>
+      <div id="authUser" style="display:none">
+        <div class="auth-user">
+          <div class="av" id="authAv">?</div>
+          <h3 id="authNama" style="margin:0"></h3>
+          <div class="sub" id="authMail"></div>
+        </div>
+        <div class="auth-verify-note" id="verifyNotice" role="status" style="display:none"></div>
+        <div id="verifyActions" style="display:none">
+          <button class="btn pri" style="width:100%;margin-top:8px" onclick="resendVerification()">Kirim ulang tautan
+            verifikasi</button>
+          <button class="btn" style="width:100%;margin-top:8px" onclick="checkEmailVerification()">Saya sudah
+            verifikasi</button>
+        </div>
+        <button class="btn" style="width:100%;margin-top:8px" onclick="closeModal('authM');openOrders()">📋 Pesanan
+          Saya</button>
+        <button class="btn red" style="width:100%;margin-top:8px" onclick="logout()">Keluar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Keranjang -->
+  <div class="ov" id="cartOv" onclick="closeCart()"></div>
+  <aside class="drawer" id="drawer">
+    <div class="dh">
+      <h3>🛒 Keranjang</h3><button class="close" onclick="closeCart()">×</button>
+    </div>
+    <div class="db" id="cartBody"></div>
+    <div class="df">
+      <div class="tot big"><span>Subtotal</span><span id="cartSub">Rp 0</span></div>
+      <div style="display:flex;gap:8px;margin-top:10px">
+        <button class="btn red" onclick="clearCart()">Kosongkan</button>
+        <button class="btn pri" style="flex:1" onclick="startCheckout()">Lanjut Checkout</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Checkout -->
+  <div class="ov" id="coM">
+    <div class="box">
+      <button class="close" onclick="closeModal('coM')">×</button>
+      <h3>Selesaikan Pesanan</h3>
+      <div class="sub" id="coSub"></div>
+      <form onsubmit="placeOrder(event)">
+        <div class="two">
+          <div><label>Nama Pemesan</label><input id="coName" maxlength="40" required></div>
+          <div><label>No. WhatsApp</label><input id="coWa" inputmode="tel" maxlength="20" placeholder="08xxxxxxxxxx"
+              required></div>
+        </div>
+        <label>Cara Penerimaan</label>
+        <select id="coType" onchange="toggleType()">
+          <option value="ambil">Ambil di kantin</option>
+          <option value="antar">Antar ke meja</option>
+        </select>
+        <div id="placeWrap" style="display:none"><label>Nomor Meja</label>
+          <select id="coPlace">
+            <option value="">-- Pilih meja --</option>
+            <optgroup label="Meja Reguler" id="mejaReg"></optgroup>
+            <optgroup label="Meja VIP" id="mejaVip"></optgroup>
+          </select>
+        </div>
+        <label>Metode Pembayaran</label>
+        <div id="coPays"></div>
+        <label>Catatan (opsional)</label><input id="coNote" maxlength="120"
+          placeholder="Contoh: tidak pedas, es dipisah">
+        <label for="coVoucher">Kode Voucher (opsional)</label>
+        <div style="display:flex;gap:8px">
+          <input id="coVoucher" placeholder="Masukkan kode voucher" style="text-transform:uppercase">
+          <button type="button" class="btn" onclick="applyVoucher()">Pakai</button>
+        </div>
+        <div class="hint" id="coVoucherHint"></div>
+        <div style="margin-top:12px" id="coBreak"></div>
+        <div style="margin-top:6px">
+          <div class="tot"><span>Subtotal</span><span id="coSub2">Rp 0</span></div>
+          <div class="tot big"><span>Total Bayar</span><span id="coTot">Rp 0</span></div>
+        </div>
+        <button class="btn pri" id="coBtn" style="width:100%;margin-top:14px">Pesan Sekarang</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Bayar QRIS -->
+  <div class="ov" id="qrisM">
+    <div class="box">
+      <button class="close" onclick="closeModal('qrisM')" aria-label="Tutup">×</button>
+      <h3>📱 Bayar dengan QRIS</h3>
+      <div class="sub">Scan dan bayar sesuai total dalam <b>15 menit</b>. Jika melewati batas waktu, pesanan otomatis
+        gagal.</div>
+      <div id="qrisBody"></div>
+    </div>
+  </div>
+
+  <!-- Struk -->
+  <div class="ov" id="doneM">
+    <div class="box">
+      <button class="close" onclick="closeModal('doneM')">×</button>
+      <h3>✅ Resi Pesanan</h3>
+      <div class="sub">Pesananmu sudah masuk ke toko. Ini adalah bukti pesanan, bukan bukti pembayaran.</div>
+      <div id="doneBody"></div>
+      <button class="btn pri print-btn" style="width:100%;margin-top:12px" onclick="printReceipt()">Cetak / Simpan
+        Resi</button>
+      <button class="btn pri" style="width:100%;margin-top:12px" onclick="closeModal('doneM');openOrders()">Lacak
+        Pesanan</button>
+    </div>
+  </div>
+
+  <!-- Pesanan -->
+  <div class="ov" id="ordM">
+    <div class="box wide">
+      <button class="close" onclick="closeModal('ordM')">×</button>
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:10px">
+        <h3>Pesanan Saya</h3><button type="button" class="btn sm" onclick="clearOrderHistory()">Hapus riwayat
+          selesai</button>
+      </div>
+      <div class="sub">Status diperbarui otomatis saat toko memproses pesananmu.</div>
+      <form style="display:flex;gap:8px;margin-bottom:6px" onsubmit="trackById(event)">
+        <input id="trackId" placeholder="Punya nomor pesanan? Masukkan di sini" style="text-transform:uppercase"><button
+          class="btn">Lacak</button>
+      </form>
+      <div id="ordList"></div>
+    </div>
+  </div>
+
+  <!-- Ulasan toko -->
+  <div class="ov" id="reviewM">
+    <div class="box">
+      <button class="close" type="button" onclick="closeReview()" aria-label="Tutup">×</button>
+      <h3>⭐ Ulasan Toko</h3>
+      <div class="sub" id="reviewOrderInfo"></div>
+      <form id="reviewForm" onsubmit="submitReview(event)">
+        <label>Penilaian</label>
+        <div class="review-stars" id="reviewStars" role="radiogroup" aria-label="Penilaian bintang">
+          <button type="button" data-rating="1" aria-label="1 bintang">★</button>
+          <button type="button" data-rating="2" aria-label="2 bintang">★</button>
+          <button type="button" data-rating="3" aria-label="3 bintang">★</button>
+          <button type="button" data-rating="4" aria-label="4 bintang">★</button>
+          <button type="button" data-rating="5" aria-label="5 bintang">★</button>
+        </div>
+        <label for="reviewText">Ulasan tertulis</label>
+        <textarea id="reviewText" rows="4" maxlength="1000" required
+          placeholder="Ceritakan pengalamanmu untuk membantu penjual berkembang."></textarea>
+        <div class="auth-err" id="reviewErr" role="alert"></div>
+        <button class="btn pri" id="reviewSubmit" style="width:100%;margin-top:14px">Kirim Ulasan</button>
+        <button class="btn red" id="reviewDelete" type="button" style="display:none;width:100%;margin-top:8px"
+          onclick="deleteReview()">Hapus Ulasan</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Rating menu -->
+  <div class="ov" id="menuRatingM">
+    <div class="box">
+      <button class="close" type="button" onclick="closeMenuRating()" aria-label="Tutup">×</button>
+      <h3>⭐ Rating Menu</h3>
+      <div class="sub" id="menuRatingInfo"></div>
+      <label>Nilai menu ini</label>
+      <div class="review-stars" id="menuRatingStars" role="radiogroup" aria-label="Rating menu">
+        <button type="button" data-menu-rating="1" aria-label="1 bintang">★</button>
+        <button type="button" data-menu-rating="2" aria-label="2 bintang">★</button>
+        <button type="button" data-menu-rating="3" aria-label="3 bintang">★</button>
+        <button type="button" data-menu-rating="4" aria-label="4 bintang">★</button>
+        <button type="button" data-menu-rating="5" aria-label="5 bintang">★</button>
+      </div>
+      <div class="auth-err" id="menuRatingErr" role="alert"></div>
+      <button class="btn pri" id="menuRatingSubmit" style="width:100%;margin-top:14px"
+        onclick="submitMenuRating()">Kirim Rating</button>
+    </div>
+  </div>
+
+  <!-- Chat -->
+  <div class="ov" id="chatM">
+    <div class="box">
+      <button class="close" onclick="closeModal('chatM')">×</button>
+      <h3>💬 Asisten Kantin</h3>
+      <div class="sub">Tanya menu, stok, pembayaran, lokasi, atau pesanan.</div>
+      <div id="chatLog" aria-live="polite"></div>
+      <form style="display:flex;gap:8px" onsubmit="sendChat(event)"><input id="chatIn"
+          placeholder="Contoh: stok nasi goreng?" autocomplete="off" maxlength="200"><button
+          class="btn pri">Kirim</button></form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getFirestore, collection, doc, setDoc, getDoc, deleteDoc, updateDoc, onSnapshot, query, where, writeBatch } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+    import { getAuth, onAuthStateChanged, createUserWithEmailAndPassword, signInWithEmailAndPassword, sendPasswordResetEmail, sendEmailVerification, updateProfile, reload, getIdToken, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+
+    const CFG = window.FIREBASE_CONFIG || {};
+    const K = window.KANTIN || { nama: "Kantin Sudut Rasa", waNumber: "6281234567890" };
+    const STEPS = ["Diterima", "Sedang Dimasak", "Siap Diambil / Diantar", "Selesai"];
+    const configured = CFG.apiKey && !String(CFG.apiKey).startsWith("ISI");
+
+    const $ = s => document.querySelector(s);
+    function isiMeja() {
+      let reg = "", vip = "";
+      for (let i = 1; i <= 30; i++) reg += `<option value="Meja ${i}">Meja ${i}</option>`;
+      for (let i = 1; i <= 10; i++) vip += `<option value="Meja VIP ${i}">Meja VIP ${i}</option>`;
+      $("#mejaReg").innerHTML = reg; $("#mejaVip").innerHTML = vip;
+    }
+    isiMeja();
+    const rp = n => "Rp " + Number(n).toLocaleString("id-ID");
+    const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    const httpsUrl = value => { try { const u = new URL(String(value || "")); return u.protocol === "https:" ? u.href : ""; } catch (e) { return ""; } };
+    const qrSrc = v => /^data:image\/(png|jpe?g|webp|gif);base64,/i.test(String(v || "")) ? String(v) : httpsUrl(v);
+    function createRequestId() {
+      if (typeof crypto?.randomUUID === "function") return crypto.randomUUID();
+      const bytes = new Uint8Array(16);
+      if (typeof crypto?.getRandomValues === "function") crypto.getRandomValues(bytes);
+      else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+      return Array.from(bytes, byte => byte.toString(16).padStart(2, "0")).join("") +
+        "-" + Date.now().toString(36);
+    }
+    function createOrderCode() {
+      const abc = "ABCDEFGHJKMNPQRSTUVWXYZ23456789", b = new Uint8Array(6);
+      crypto.getRandomValues(b);
+      return "KS-" + Array.from(b, x => abc[x % abc.length]).join("");
+    }
+    const load = (k, d) => { try { const v = JSON.parse(localStorage.getItem(k)); return v ?? d } catch (e) { return d } };
+    const save = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)) } catch (e) { } };
+
+    const state = {
+      stores: [], products: [], reviews: [], menuReviews: [], cart: load("ks_cart", []), myIds: load("ks_orders", []), orders: {},
+      store: "all", cat: "Semua", q: "", sort: "", loaded: false, paymentMethodsByStore: {}, voucher: null
+    };
+    const savedHiddenOrderIds = load("ks_hidden_orders", []);
+    const hiddenOrderIds = new Set(Array.isArray(savedHiddenOrderIds) ? savedHiddenOrderIds : []);
+    let db = null, pendingOrderRequest = null, unsubs = {};
+    let auth = null, user = null, authMode = "masuk", pendingCheckout = false, unsubMine = null;
+    let activeReviewOrder = null, reviewOriginal = null, reviewRating = 5;
+    let activeMenuRating = null, menuRating = 5;
+
+    function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("on"); clearTimeout(toast.t); toast.t = setTimeout(() => t.classList.remove("on"), 2800); }
+    function openModal(id) { $("#" + id).classList.add("on"); }
+    function closeModal(id) { $("#" + id).classList.remove("on"); }
+
+    const getS = id => state.stores.find(s => s.id === id);
+    const getP = id => state.products.find(p => p.id === id);
+    const storeOpen = s => !!s && s.open !== false && (s.mode || "buka") === "buka";
+
+    /* ---------- Data real-time dari Firebase ---------- */
+    let gotS = false, gotP = false, allStores = [], blocked = new Set();
+    function applyBlocked() {
+      state.stores = allStores.filter(s => !blocked.has(s.id));
+      if (state.store !== "all" && blocked.has(state.store)) state.store = "all";
+    }
+    function startFirebase() {
+      if (!configured) { $("#warn").style.display = "block"; state.loaded = true; renderAll(); return; }
+      const app = initializeApp(CFG);
+      db = getFirestore(app);
+      auth = getAuth(app);
+      auth.languageCode = "id";
+      onAuthStateChanged(auth, onUserChange);
+      onSnapshot(collection(db, "stores"), snap => {
+        allStores = snap.docs.map(d => ({ id: d.id, ...d.data() })).sort((a, b) => String(a.name).localeCompare(String(b.name)));
+        applyBlocked();
+        gotS = true; state.loaded = gotS && gotP; renderAll();
+      }, err => { gotS = true; state.loaded = gotS && gotP; renderAll(); toast("Gagal memuat toko: " + err.code); });
+      onSnapshot(collection(db, "products"), snap => {
+        state.products = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        gotP = true; state.loaded = gotS && gotP; renderAll();
+      }, err => { gotP = true; state.loaded = gotS && gotP; renderAll(); toast("Gagal memuat menu: " + err.code); });
+      onSnapshot(collection(db, "blocked"), snap => {
+        blocked = new Set(snap.docs.map(d => d.id));
+        applyBlocked(); if (gotS) renderAll();
+      }, () => { });
+      onSnapshot(collection(db, "reviews"), snap => {
+        state.reviews = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderStores();
+        renderPublicReviews();
+      }, () => { });
+      onSnapshot(collection(db, "menuReviews"), snap => {
+        state.menuReviews = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+        renderProducts();
+        renderPublicReviews();
+        if ($("#ordM").classList.contains("on")) renderOrders();
+      }, err => toast("Gagal memuat rating menu: " + (err.code || err.message)));
+      state.myIds.forEach(watchOrder);
+    }
+    function renderAll() { renderStores(); renderCats(); renderProducts(); renderCart(); }
+
+    /* ---------- Login pembeli (Firebase Auth) ---------- */
+    const AUTH_ERR = {
+      "auth/invalid-credential": "Email atau kata sandi salah.",
+      "auth/wrong-password": "Email atau kata sandi salah.",
+      "auth/user-not-found": "Email atau kata sandi salah.",
+      "auth/invalid-email": "Format email tidak valid.",
+      "auth/email-already-in-use": "Email ini sudah terdaftar. Silakan masuk.",
+      "auth/weak-password": "Kata sandi terlalu lemah, minimal 6 karakter.",
+      "auth/too-many-requests": "Terlalu banyak percobaan. Coba lagi beberapa menit lagi.",
+      "auth/network-request-failed": "Koneksi internet bermasalah. Coba lagi.",
+      "auth/operation-not-allowed": "Metode masuk ini belum diaktifkan di Firebase Console (Authentication → Sign-in method).",
+      "auth/unauthorized-domain": "Domain situs ini belum diizinkan di Firebase (Authentication → Settings → Authorized domains)."
+    };
+    const authMsg = err => AUTH_ERR[err && err.code] || (err && err.message) || "Terjadi kesalahan. Coba lagi.";
+    function showAuthErr(m) { const el = $("#authErr"); el.textContent = m || ""; el.style.display = m ? "block" : "none"; }
+    function userLabel() { return (user && (user.displayName || (user.email || "").split("@")[0])) || ""; }
+    function updateAkunUI() {
+      const b = $("#btnAkun"); if (!b) return;
+      b.textContent = user ? "👤 " + userLabel().split(" ")[0] : "Masuk";
+      b.title = user ? "Akun saya" : "Masuk";
+    }
+    function renderAuth() {
+      $("#authGuest").style.display = user ? "none" : "";
+      $("#authUser").style.display = user ? "" : "none";
+      if (user) {
+        $("#authNama").textContent = userLabel();
+        $("#authMail").textContent = user.email || "";
+        $("#authAv").textContent = (userLabel().charAt(0) || "?").toUpperCase();
+        const perluVerifikasi = !user.emailVerified;
+        $("#verifyNotice").style.display = perluVerifikasi ? "block" : "none";
+        $("#verifyNotice").textContent = perluVerifikasi
+          ? "Verifikasi email melalui tautan yang kami kirim" + (pendingCheckout ? " sebelum menyelesaikan pesanan." : " sebelum memesan.") + " Periksa juga folder spam."
+          : "";
+        $("#verifyActions").style.display = perluVerifikasi ? "" : "none";
+      }
+    }
+    function setAuthMode(m) {
+      authMode = m; showAuthErr("");
+      $("#authCredentials").style.display = "";
+      const daftar = m === "daftar";
+      $("#authSub").textContent = daftar
+        ? "Buat akun dengan nama, email, dan kata sandi. Verifikasi email sebelum checkout."
+        : "Masuk untuk checkout dan melacak pesanan dari perangkat mana pun.";
+      $("#tabMasuk").classList.toggle("on", !daftar); $("#tabDaftar").classList.toggle("on", daftar);
+      $("#authNameWrap").style.display = daftar ? "" : "none";
+      $("#authBtn").textContent = daftar ? "Daftar" : "Masuk";
+      $("#authPass").autocomplete = daftar ? "new-password" : "current-password";
+      $("#authLupa").style.display = daftar ? "none" : "";
+    }
+    function openAuth(fromCheckout) {
+      if (!configured) { toast("Firebase belum diatur (lihat PANDUAN.md)"); return; }
+      pendingCheckout = fromCheckout === true;
+      $("#authSub").textContent = pendingCheckout ? "Masuk atau daftar dulu untuk menyelesaikan pesananmu. Keranjangmu tetap aman." : "Masuk untuk checkout dan melacak pesanan dari perangkat mana pun.";
+      showAuthErr(""); renderAuth(); openModal("authM");
+    }
+    function closeAuth() { closeModal("authM"); }
+    function finishLogin(candidate = auth.currentUser) {
+      user = candidate; updateAkunUI();
+      watchBuyerOrders(user);
+      $("#authPass").value = "";
+      if (!user.emailVerified) {
+        renderAuth(); openModal("authM");
+        toast("Verifikasi email sebelum membuat pesanan.");
+        return;
+      }
+      closeModal("authM");
+      toast("Halo, " + userLabel() + "! 👋");
+      if (pendingCheckout) { pendingCheckout = false; startCheckout(); }
+    }
+    async function submitAuth(e) {
+      e.preventDefault();
+      if (!auth) { toast("Firebase belum diatur"); return; }
+      const email = $("#authEmail").value.trim().toLowerCase(), pass = $("#authPass").value, btn = $("#authBtn"), label = btn.textContent;
+      showAuthErr("");
+      if (authMode === "daftar" && !$("#authName").value.trim()) { showAuthErr("Isi nama lengkap dulu."); return; }
+      btn.disabled = true; btn.textContent = "Memproses…";
+      try {
+        if (authMode === "daftar") {
+          const cred = await createUserWithEmailAndPassword(auth, email, pass);
+          await updateProfile(cred.user, { displayName: $("#authName").value.trim() });
+          finishLogin(cred.user);
+          try {
+            await sendEmailVerification(cred.user);
+            $("#verifyNotice").textContent = "Tautan verifikasi dikirim ke " + email + ". Periksa inbox dan folder spam.";
+          } catch (err) {
+            $("#verifyNotice").textContent = "Akun dibuat, tetapi tautan verifikasi gagal dikirim: " + authMsg(err);
+          }
+        } else {
+          const cred = await signInWithEmailAndPassword(auth, email, pass);
+          finishLogin(cred.user);
+        }
+      } catch (err) {
+        showAuthErr(authMsg(err));
+      } finally { btn.disabled = false; btn.textContent = label; }
+    }
+    async function resendVerification() {
+      const current = auth && auth.currentUser;
+      if (!current) { toast("Masuk kembali untuk mengirim tautan verifikasi"); return; }
+      try {
+        await sendEmailVerification(current);
+        $("#verifyNotice").textContent = "Tautan verifikasi dikirim ke " + (current.email || "emailmu") + ". Periksa inbox dan folder spam.";
+      } catch (err) {
+        $("#verifyNotice").textContent = "Gagal mengirim tautan verifikasi: " + authMsg(err);
+      }
+    }
+    async function checkEmailVerification() {
+      const current = auth && auth.currentUser;
+      if (!current) { toast("Masuk kembali untuk memeriksa verifikasi"); return; }
+      try {
+        await reload(current);
+        await getIdToken(current, true);
+        user = auth.currentUser;
+        updateAkunUI(); renderAuth();
+        if (!user.emailVerified) {
+          $("#verifyNotice").textContent = "Email belum terverifikasi. Buka tautan di email, lalu periksa kembali.";
+          return;
+        }
+        toast("Email berhasil diverifikasi ✅");
+        if (pendingCheckout) { pendingCheckout = false; closeModal("authM"); startCheckout(); }
+      } catch (err) {
+        $("#verifyNotice").textContent = "Gagal memeriksa verifikasi: " + authMsg(err);
+      }
+    }
+    async function resetPass() {
+      if (!auth) { toast("Firebase belum diatur"); return; }
+      const email = $("#authEmail").value.trim();
+      if (!email) { showAuthErr("Isi email dulu, lalu klik “Lupa kata sandi?”."); return; }
+      try { await sendPasswordResetEmail(auth, email); showAuthErr(""); toast("Tautan atur ulang kata sandi dikirim ke " + email); }
+      catch (err) { showAuthErr(authMsg(err)); }
+    }
+    async function logout() {
+      try { await signOut(auth); } catch (err) { toast("Gagal keluar, coba lagi"); return; }
+      pendingCheckout = false;
+      closeModal("authM"); toast("Kamu sudah keluar");
+    }
+    function watchBuyerOrders(buyer) {
+      if (unsubMine) { unsubMine(); unsubMine = null; }
+      unsubMine = onSnapshot(query(collection(db, "orders"), where("uid", "==", buyer.uid)), snap => {
+        let added = false;
+        snap.docs.forEach(d => {
+          if (hiddenOrderIds.has(d.id)) return;
+          if (!state.myIds.includes(d.id)) { state.myIds.push(d.id); added = true; }
+          watchOrder(d.id);
+        });
+        if (added) { save("ks_orders", state.myIds); updateOrdUI(); }
+      }, () => { });
+    }
+    /* Dipanggil Firebase setiap status login berubah (termasuk saat halaman dimuat ulang). */
+    async function onUserChange(u) {
+      const wasLoggedIn = !!user;
+      if (unsubMine) { unsubMine(); unsubMine = null; }
+      user = u || null; updateAkunUI();
+      if (!u) {
+        if (wasLoggedIn) {
+          Object.values(unsubs).forEach(f => { try { f() } catch (e) { } });
+          unsubs = {}; state.orders = {}; state.myIds = [];
+          save("ks_orders", []); save("ks_me", { name: "", wa: "" });
+          updateOrdUI();
+        }
+        return;
+      }
+      watchBuyerOrders(u);
+    }
+
+    /* ---------- Toko ---------- */
+    function menuCount(id) { return state.products.filter(p => p.storeId === id && p.available !== false).length; }
+    function renderStores() {
+      if (!state.loaded) { $("#stores").innerHTML = `<div class="empty" style="grid-column:1/-1">Memuat toko…</div>`; return; }
+      if (!state.stores.length) { $("#stores").innerHTML = `<div class="empty" style="grid-column:1/-1"><div style="font-size:44px">🏪</div><b>Belum ada toko terdaftar</b><br>Silakan cek kembali nanti.</div>`; return; }
+      const all = `<button class="store ${state.store === "all" ? "on" : ""}" data-s="all"><div class="se">🍽️</div><div><b>Semua Toko</b><small>${state.stores.length} toko</small></div></button>`;
+      $("#stores").innerHTML = all + state.stores.map(s => {
+        const reviews = state.reviews.filter(r => r.storeId === s.id);
+        const avg = reviews.length ? reviews.reduce((sum, r) => sum + (Number(r.rating) || 0), 0) / reviews.length : 0;
+        const reviewLabel = reviews.length ? `⭐ ${avg.toFixed(1)} · ${reviews.length} ulasan` : "Belum ada ulasan";
+        const mode = s.mode || "buka";
+        const statusLabel = mode === "istirahat" ? "● Istirahat" : storeOpen(s) ? "● Buka" : "● Tutup";
+        return `<button class="store ${state.store === s.id ? "on" : ""}" data-s="${esc(s.id)}">
+      <div class="se">${esc(s.emoji || "🍽️")}</div>
+      <div><b>${esc(s.name)}</b><small>${esc(s.desc || s.type || "")}</small>
+          <span class="stt ${storeOpen(s) ? "" : mode === "istirahat" ? "" : "x"}">${statusLabel}</span>
+      <small style="display:inline">· ${menuCount(s.id)} menu · ${esc(reviewLabel)}</small></div></button>`;
+      }).join("");
+      $("#stores").querySelectorAll(".store").forEach(b => b.onclick = () => { state.store = b.dataset.s; state.cat = "Semua"; renderStores(); renderCats(); renderProducts(); if (state.store !== "all") document.getElementById("menu").scrollIntoView({ behavior: "smooth" }); });
+      renderPublicReviews();
+    }
+
+    /* ---------- Menu ---------- */
+    function visibleProducts() {
+      return state.products.filter(p => p.available !== false && getS(p.storeId) && (state.store === "all" || p.storeId === state.store));
+    }
+    function menuRatingStats(productId) {
+      const ratings = state.menuReviews
+        .filter(review => review.productId === productId)
+        .map(review => Number(review.rating))
+        .filter(rating => Number.isFinite(rating) && rating >= 1 && rating <= 5);
+      return {
+        count: ratings.length,
+        average: ratings.length ? ratings.reduce((sum, rating) => sum + rating, 0) / ratings.length : 0
+      };
+    }
+    function menuRatingLabel(rating) {
+      if (!rating.count) {
+        return `<span class="menu-stars" role="img" aria-label="Belum ada rating">☆☆☆☆☆</span><span>Belum ada rating</span>`;
+      }
+      const rounded = Math.round(rating.average);
+      const stars = "★".repeat(rounded) + "☆".repeat(5 - rounded);
+      return `<span class="menu-stars" role="img" aria-label="${rating.average.toFixed(1)} dari 5 bintang">${stars}</span><span>${rating.average.toFixed(1)} · ${rating.count} rating</span>`;
+    }
+    function renderCats() {
+      const cats = ["Semua", ...new Set(visibleProducts().map(p => p.cat))];
+      if (!cats.includes(state.cat)) state.cat = "Semua";
+      $("#cariKat").innerHTML = cats.map(c => `<option value="${esc(c)}">${c === "Semua" ? "Semua Kategori" : esc(c)}</option>`).join("");
+      $("#cariKat").value = state.cat;
+      $("#cats").innerHTML = cats.map(c => `<button class="chip ${c === state.cat ? "on" : ""}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");
+      $("#cats").querySelectorAll(".chip").forEach(b => b.onclick = () => { state.cat = b.dataset.cat; renderCats(); renderProducts(); });
+      const st = getS(state.store); $("#menuOf").textContent = st ? "· " + st.name : "";
+    }
+    function renderProducts() {
+      if (!state.loaded) { $("#grid").innerHTML = `<div class="empty" style="grid-column:1/-1">Memuat menu…</div>`; return; }
+      let list = visibleProducts().filter(p => (state.cat === "Semua" || p.cat === state.cat) && String(p.name).toLowerCase().includes(state.q.toLowerCase().trim()));
+      if (state.sort === "lo") list.sort((a, b) => a.price - b.price);
+      if (state.sort === "hi") list.sort((a, b) => b.price - a.price);
+      if (state.sort === "rt") list.sort((a, b) => menuRatingStats(b.id).average - menuRatingStats(a.id).average);
+      if (!list.length) {
+        $("#grid").innerHTML = `<div class="empty" style="grid-column:1/-1"><div style="font-size:44px">🔎</div><b>${state.products.length ? "Menu tidak ditemukan" : "Menu belum tersedia"}</b><br>${state.products.length ? "Coba kata kunci atau toko lain." : "Toko belum mengisi menu."}</div>`; return;
+      }
+      $("#grid").innerHTML = list.map(p => {
+        const s = getS(p.storeId), closed = !storeOpen(s), out = p.stock <= 0, low = p.stock > 0 && p.stock <= 5;
+        const rating = menuRatingStats(p.id);
+        const ratingLabel = menuRatingLabel(rating);
+        const pic = p.img ? `<img src="${esc(p.img)}" alt="${esc(p.name)}" onerror="this.remove()">` : "";
+        const label = closed ? "Toko tutup" : out ? "Habis" : low ? "Sisa " + p.stock : "Tersedia";
+        return `<div class="card">
+      <div class="pic">${pic}${p.img ? "" : esc(p.emoji || "🍽️")}<span class="st ${closed || out || low ? "low" : ""}">${label}</span></div>
+      <div class="cb"><span class="shop">${esc(s.emoji || "🏪")} ${esc(s.name)}</span><span class="cat">${esc(p.cat)}</span><h3>${esc(p.name)}</h3>${p.desc ? `<div class="menu-desc">${esc(p.desc)}</div>` : ""}<span class="rt">${ratingLabel}</span>
+      <div class="pr">${rp(p.price)}</div>
+      <div class="row"><button class="btn pri sm" ${closed || out ? "disabled" : ""} onclick="addToCart('${esc(p.id)}')">+ Keranjang</button></div></div></div>`;
+      }).join("");
+    }
+
+    function renderPublicReviews() {
+      const filter = $("#reviewFilter");
+      if (!filter) return;
+      const selected = filter.value || "all";
+      const menuIds = visibleProducts().map(product => product.id);
+      filter.innerHTML = `<option value="all">Semua Menu</option>` +
+        visibleProducts().map(product => `<option value="${esc(product.id)}">${esc(product.name)}</option>`).join("");
+      filter.value = selected === "all" || menuIds.includes(selected) ? selected : "all";
+
+      const productId = filter.value || "all";
+      const ratings = state.menuReviews
+        .filter(review => menuIds.includes(review.productId))
+        .filter(review => productId === "all" || review.productId === productId);
+      const count = ratings.length;
+      const average = count ? ratings.reduce((sum, review) => sum + (Number(review.rating) || 0), 0) / count : 0;
+      const counts = [1, 2, 3, 4, 5].map(star => ({
+        star,
+        count: ratings.filter(review => Number(review.rating) === star).length
+      }));
+
+      $("#publicReviewSummary").innerHTML = `<div class="review-summary">
+        <div class="review-score">
+          <strong>${count ? average.toFixed(1) : "0.0"}<small style="font-size:15px">/5</small></strong>
+          <span>${count ? "★".repeat(Math.round(average)).padEnd(5, "☆") : "☆☆☆☆☆"}</span>
+          <div class="review-store-name">${count} rating</div>
+        </div>
+        <div class="review-bars">${counts.reverse().map(item => {
+        const width = count ? item.count / count * 100 : 0;
+        return `<div class="review-bar"><b>${item.star}★</b><div class="review-bar-track"><i style="display:block;width:${width}%"></i></div><span>${item.count}</span></div>`;
+      }).join("")}</div>
+      </div>`;
+
+      const productsToShow = visibleProducts()
+        .filter(product => productId === "all" || product.id === productId)
+        .map(product => ({
+          product,
+          ...menuRatingStats(product.id)
+        }))
+        .filter(item => item.count > 0)
+        .sort((a, b) => b.average - a.average);
+
+      $("#publicReviewList").innerHTML = productsToShow.length ? productsToShow.map(({ product, count: menuCount, average: menuAverage }) => {
+        const store = getS(product.storeId);
+        const rounded = Math.round(menuAverage);
+        return `<article class="review-item">
+          <div class="review-avatar">${esc(product.emoji || "🍽️")}</div>
+          <div>
+            <div class="review-meta">
+              <b>${esc(product.name)}</b>
+              <span class="review-stars-public">${"★".repeat(rounded)}${"☆".repeat(5 - rounded)}</span>
+              <strong>${menuAverage.toFixed(1)}</strong>
+            </div>
+            <div class="review-store-name">${esc(store ? store.name : "Toko Kantin")} · ${menuCount} rating</div>
+          </div>
+        </article>`;
+      }).join("") : `<div class="empty" style="padding:28px 10px"><div style="font-size:36px">⭐</div><b>Belum ada rating menu</b><br>Rating pembeli akan tampil di sini setelah pesanan selesai.</div>`;
+    }
+
+    /* ---------- Keranjang ---------- */
+    function addToCart(id) {
+      const p = getP(id); if (!p) return;
+      if (!storeOpen(getS(p.storeId))) { toast("Toko sedang tutup"); return; }
+      const it = state.cart.find(c => c.id === id);
+      if ((it ? it.qty : 0) >= p.stock) { toast("Stok tidak cukup"); return; }
+      if (it) it.qty++; else state.cart.push({ id, qty: 1 });
+      save("ks_cart", state.cart); renderCart(); toast(p.name + " ditambahkan 🛒");
+    }
+    function chgQty(id, d) {
+      const it = state.cart.find(c => c.id === id); if (!it) return;
+      const p = getP(id); const n = it.qty + d;
+      if (d > 0 && p && n > p.stock) { toast("Stok tidak cukup"); return; }
+      if (n <= 0) state.cart = state.cart.filter(c => c.id !== id); else it.qty = n;
+      save("ks_cart", state.cart); renderCart();
+    }
+    const cartLines = () => state.cart.map(c => ({ c, p: getP(c.id) })).filter(x => x.p && getS(x.p.storeId));
+    function cartSub() { return cartLines().reduce((s, x) => s + x.p.price * x.c.qty, 0); }
+    function groupByStore() {
+      const g = {};
+      cartLines().forEach(x => { (g[x.p.storeId] = g[x.p.storeId] || []).push(x); });
+      return g;
+    }
+    function getPaymentMethods(store) {
+      const methods = Array.isArray(store && store.paymentMethods) ? store.paymentMethods.filter(m => m && typeof m === "object") : [];
+      const qris = methods.find(m => m.type === "qris") ||
+        methods.find(m => String(m.label || "").toLowerCase().includes("qris"));
+      const payAtPlace = methods.find(m => m.type === "pay_at_place");
+      const qrUrl = qris && typeof qris.qrUrl === "string" ? qris.qrUrl : "";
+      const available = [{
+        type: "qris",
+        label: "QRIS",
+        details: "Bayar melalui QRIS",
+        qrUrl,
+        qrDisplayUrl: qrSrc(qrUrl)
+      }];
+      if (!payAtPlace || payAtPlace.enabled !== false) {
+        available.push({
+          type: "pay_at_place",
+          label: "Bayar di Tempat",
+          details: "Bayar tunai saat pesanan diambil atau diterima"
+        });
+      }
+      return available;
+    }
+    function renderPaymentOptions() {
+      const groups = groupByStore();
+      state.paymentMethodsByStore = {};
+      $("#coPays").innerHTML = Object.keys(groups).map(sid => {
+        const store = getS(sid), methods = getPaymentMethods(store);
+        state.paymentMethodsByStore[sid] = methods;
+        return `<div class="pay-choice"><b>${esc(store.name)}</b>
+      <select class="coPay" data-store="${esc(sid)}" aria-label="Metode pembayaran ${esc(store.name)}">
+        ${methods.map((method, index) => `<option value="${index}">${esc(method.label)}</option>`).join("")}
+      </select>
+      <div class="hint coPayDetails"></div></div>`;
+      }).join("");
+      $("#coPays").querySelectorAll(".coPay").forEach(showPayDetails);
+    }
+    function showPayDetails(select) {
+      const methods = state.paymentMethodsByStore[select.dataset.store] || [], method = methods[Number(select.value)];
+      const detail = select.parentElement.querySelector(".coPayDetails");
+      if (!method) { detail.textContent = ""; return; }
+      detail.innerHTML = (method.details ? `<div>${esc(method.details)}</div>` : "") +
+        (method.qrDisplayUrl ? `<img src="${esc(method.qrDisplayUrl)}" alt="Kode QRIS ${esc(method.label)}">` : "");
+    }
+    function renderCart() {
+      if (state.loaded) { state.cart = state.cart.filter(c => { const p = getP(c.id); return p && getS(p.storeId); }); save("ks_cart", state.cart); }
+      const n = state.cart.reduce((s, c) => s + c.qty, 0);
+      $("#cartCount").textContent = n; $("#cartSub").textContent = rp(cartSub());
+      const g = groupByStore();
+      $("#cartBody").innerHTML = Object.keys(g).length ? Object.entries(g).map(([sid, lines]) => {
+        const s = getS(sid);
+        return `<div class="cg">${esc(s.emoji || "🏪")} ${esc(s.name)}</div>` + lines.map(({ c, p }) => `<div class="ci"><div class="e">${esc(p.emoji || "🍽️")}</div><div class="t">${esc(p.name)}<small>${rp(p.price)}</small></div><div class="qty"><button onclick="chgQty('${esc(p.id)}',-1)">−</button><b>${c.qty}</b><button onclick="chgQty('${esc(p.id)}',1)">+</button></div></div>`).join("");
+      }).join("") : `<div class="empty"><div style="font-size:44px">🛒</div>Keranjang masih kosong</div>`;
+    }
+    function openCart() { $("#cartOv").classList.add("on"); $("#drawer").classList.add("on"); }
+    function closeCart() { $("#cartOv").classList.remove("on"); $("#drawer").classList.remove("on"); }
+    function clearCart() { state.cart = []; save("ks_cart", state.cart); renderCart(); }
+    function reorder(orderId) {
+      const order = state.orders[orderId];
+      if (!order || !Array.isArray(order.items) || !order.items.length) { toast("Pesanan tidak dapat dipesan ulang"); return; }
+      let added = 0, skipped = 0;
+      order.items.forEach(item => {
+        const product = getP(item.pid);
+        if (!product || product.available === false || product.stock <= 0 || !storeOpen(getS(product.storeId))) {
+          skipped++; return;
+        }
+        const current = state.cart.find(line => line.id === product.id);
+        const desired = (current ? current.qty : 0) + item.qty;
+        if (desired > product.stock) { skipped++; return; }
+        if (current) current.qty = desired;
+        else state.cart.push({ id: product.id, qty: item.qty });
+        added++;
+      });
+      save("ks_cart", state.cart);
+      renderCart();
+      openCart();
+      toast(added ? `${added} menu ditambahkan ke keranjang${skipped ? "; beberapa menu tidak tersedia" : "!"}` : "Menu pesanan ini tidak tersedia");
+    }
+
+    /* ---------- Checkout (satu pesanan per toko) ---------- */
+    function startCheckout() {
+      if (!configured) { toast("Firebase belum diatur (lihat PANDUAN.md)"); return; }
+      if (!cartLines().length) { toast("Keranjang masih kosong"); return; }
+      const closed = Object.keys(groupByStore()).filter(sid => !storeOpen(getS(sid)));
+      if (closed.length) { toast("Toko " + getS(closed[0]).name + " sedang tutup, hapus itemnya dulu"); return; }
+      closeCart();
+      if (!user) { openAuth(true); return; }
+      if (!user.emailVerified) {
+        pendingCheckout = true; renderAuth(); openModal("authM");
+        toast("Verifikasi email sebelum checkout");
+        return;
+      }
+      const me = load("ks_me", { name: "", wa: "" });
+      $("#coName").value = me.name || user.displayName || ""; $("#coWa").value = me.wa;
+      state.voucher = null;
+      $("#coVoucher").value = "";
+      $("#coVoucherHint").textContent = "";
+      const nS = Object.keys(groupByStore()).length;
+      $("#coSub").textContent = state.cart.reduce((s, c) => s + c.qty, 0) + " item dari " + nS + " toko" + (nS > 1 ? " (dibuat " + nS + " pesanan terpisah)" : "");
+      renderPaymentOptions(); toggleType(); calcTotals(); openModal("coM");
+    }
+    function toggleType() {
+      $("#placeWrap").style.display = $("#coType").value === "antar" ? "" : "none";
+    }
+    function getVoucherTotals(sub) {
+      if (!state.voucher) return { code: "", discount: 0, total: sub };
+      const v = state.voucher;
+      const discount = Math.min(sub, Math.floor(sub * (Number(v.pct) || 0) / 100), Number(v.max) || Infinity);
+      return { code: String(v.code || "").toUpperCase(), discount: Math.max(0, discount), total: Math.max(0, sub - discount) };
+    }
+    function applyVoucher() {
+      const code = $("#coVoucher").value.trim().toUpperCase();
+      const vouchers = K.vouchers || {};
+      const voucher = vouchers[code];
+      if (!code) { state.voucher = null; $("#coVoucherHint").textContent = "Kode voucher dihapus."; calcTotals(); return; }
+      if (!voucher) { state.voucher = null; $("#coVoucherHint").textContent = "Kode voucher tidak valid."; calcTotals(); return; }
+      state.voucher = { code, ...voucher };
+      const sub = cartSub();
+      const totals = getVoucherTotals(sub);
+      $("#coVoucherHint").textContent = `Voucher aktif: hemat ${rp(totals.discount)}.`;
+      calcTotals();
+    }
+    function calcTotals() {
+      const g = groupByStore(); let sub = 0;
+      $("#coBreak").innerHTML = Object.entries(g).map(([sid, lines]) => {
+        const s = getS(sid), ss = lines.reduce((t, x) => t + x.p.price * x.c.qty, 0); sub += ss;
+        return `<div class="tot"><span>${esc(s.emoji || "🏪")} ${esc(s.name)}</span><span>${rp(ss)}</span></div>`;
+      }).join("");
+      const totals = getVoucherTotals(sub);
+      if (totals.discount > 0) {
+        $("#coBreak").insertAdjacentHTML("beforeend", `<div class="tot"><span>Voucher ${esc(totals.code)}</span><span>- ${rp(totals.discount)}</span></div>`);
+      }
+      $("#coSub2").textContent = rp(sub); $("#coTot").textContent = rp(totals.total);
+      return { sub, total: totals.total, discount: totals.discount, voucherCode: totals.code };
+    }
+    async function placeOrder(e) {
+      e.preventDefault();
+      if (!user) { closeModal("coM"); openAuth(true); return; }
+      if (!user.emailVerified) {
+        pendingCheckout = true; closeModal("coM"); renderAuth(); openModal("authM");
+        toast("Verifikasi email sebelum checkout");
+        return;
+      }
+      const g = groupByStore();
+      for (const lines of Object.values(g)) for (const { c, p } of lines) { if (c.qty > p.stock) { toast("Stok " + p.name + " tidak cukup"); return; } }
+      const type = $("#coType").value, place = $("#coPlace").value.trim();
+      if (type === "antar" && !place) { toast("Pilih nomor meja untuk pengantaran"); return; }
+      const payments = {};
+      for (const sid of Object.keys(g)) {
+        const select = Array.from($("#coPays").querySelectorAll(".coPay")).find(el => el.dataset.store === sid);
+        const method = (state.paymentMethodsByStore[sid] || [])[Number(select && select.value)];
+        if (!method) { toast("Pilih metode pembayaran untuk " + getS(sid).name); return; }
+        if (method.type === "qris" && !qrSrc(method.qrUrl)) {
+          toast("QRIS untuk " + getS(sid).name + " belum disiapkan toko");
+          return;
+        }
+        payments[sid] = method;
+      }
+      const entries = Object.entries(g);
+      const name = $("#coName").value.trim(), wa = $("#coWa").value.trim(), note = $("#coNote").value.trim();
+      const subAll = entries.reduce((t, [, lines]) => t + lines.reduce((s, { c, p }) => s + Number(p.price) * c.qty, 0), 0);
+      const vt = getVoucherTotals(subAll);
+      const fingerprint = JSON.stringify({
+        name, wa, type, place, note, v: vt.code,
+        cart: entries.map(([sid, lines]) =>
+          [sid, payments[sid].type, lines.map(({ c, p }) => [p.id, c.qty])])
+      });
+      if (!pendingOrderRequest || pendingOrderRequest.fingerprint !== fingerprint) {
+        pendingOrderRequest = {
+          fingerprint,
+          requestId: createRequestId(),
+          codes: entries.map(() => createOrderCode())
+        };
+      }
+      const btn = $("#coBtn"); btn.disabled = true; btn.textContent = "Mengirim…";
+      try {
+        if (!db) throw new Error("Layanan pesanan belum siap. Muat ulang halaman.");
+        const batch = writeBatch(db);
+        let discLeft = vt.discount;
+        const created = entries.map(([sid, lines], i) => {
+          const store = getS(sid), pm = payments[sid], code = pendingOrderRequest.codes[i];
+          const items = lines.map(({ c, p }) => ({
+            pid: p.id, name: p.name ?? "", price: Number(p.price) || 0, qty: c.qty
+          }));
+          const subtotal = items.reduce((sum, item) => sum + item.price * item.qty, 0);
+          const discount = i === entries.length - 1
+            ? discLeft
+            : Math.floor(vt.discount * subtotal / (subAll || 1));
+          discLeft -= discount;
+          const order = {
+            uid: user.uid,
+            buyerName: userLabel(),
+            storeId: sid,
+            storeName: store.name ?? "",
+            storeWa: store.wa ?? store.whatsapp ?? "",
+            name, wa, type, place: type === "antar" ? place : "", note,
+            items, subtotal, discount, voucherCode: vt.code,
+            total: Math.max(0, subtotal - discount),
+            pay: pm.label, payType: pm.type,
+            paymentDetails: pm.details ?? "",
+            paymentQrUrl: pm.qrUrl ?? "",
+            paid: false,
+            status: 0,
+            createdAt: Date.now(),
+            requestId: pendingOrderRequest.requestId
+          };
+          batch.set(doc(db, "orders", code), order);
+          return { code, ...order };
+        });
+        await batch.commit();
+        pendingOrderRequest = null;
+        save("ks_me", { name: $("#coName").value.trim(), wa: $("#coWa").value.trim() });
+        created.forEach(o => { state.myIds.unshift(o.code); watchOrder(o.code); });
+        save("ks_orders", state.myIds);
+        const done = new Set(created.map(o => o.storeId));
+        state.cart = state.cart.filter(c => { const p = getP(c.id); return !(p && done.has(p.storeId)); });
+        save("ks_cart", state.cart); renderCart();
+        closeModal("coM"); showDone(created);
+      } catch (err) {
+        const code = String(err?.code || "").toLowerCase();
+        let message = err?.message || "coba lagi";
+        if (!navigator.onLine) {
+          message = "Koneksi internet bermasalah. Periksa koneksi lalu coba lagi.";
+        } else if (code.includes("network") || code.includes("unavailable")) {
+          message = "Server tidak dapat dijangkau. Periksa koneksi lalu coba lagi.";
+        } else if (code.includes("deadline")) {
+          message = "Permintaan ke server terlalu lama. Coba lagi.";
+        } else if (code.includes("unauthenticated")) {
+          message = "Sesi login berakhir. Masuk kembali lalu coba lagi.";
+        } else if (code.includes("permission-denied")) {
+          message = "Aturan keamanan Firestore menolak pesanan. Periksa Rules untuk koleksi orders.";
+        } else if (code.includes("failed-precondition")) {
+          message = "Toko atau stok berubah. Periksa keranjang lalu coba lagi.";
+        } else if (code.includes("not-found")) {
+          message = "Layanan pesanan belum tersedia. Muat ulang halaman.";
+        }
+        const codeLabel = code ? " (kode: " + code + ")" : "";
+        toast("Pesanan gagal dibuat: " + message + codeLabel);
+      } finally {
+        btn.disabled = false; btn.textContent = "Pesan Sekarang";
+      }
+    }
+    function orderText(o) {
+      return `*Pesanan ${o.storeName}* #${o.code}\nNama: ${o.name}\n` +
+        o.items.map(i => `- ${i.name} x${i.qty} = ${rp(i.price * i.qty)}`).join("\n") +
+        `\nTotal: ${rp(o.total)}\nPembayaran: ${o.pay}` + (o.paymentDetails ? `\nDetail: ${o.paymentDetails}` : "") + (!o.paid && httpsUrl(o.paymentQrUrl) ? `\nQRIS: ${o.paymentQrUrl}` : "") + "\n" +
+        (o.type === "antar" ? `Diantar ke: ${o.place}` : "Ambil di kantin") + (o.note ? `\nCatatan: ${o.note}` : "");
+    }
+    function waOrder(code) {
+      const o = state.orders[code] || window.__lastOrders?.find(x => x.code === code); if (!o) return;
+      const num = String(o.storeWa || K.waNumber).replace(/\D/g, "").replace(/^0/, "62");
+      window.open("https://wa.me/" + num + "?text=" + encodeURIComponent(orderText(o)), "_blank");
+    }
+    const isQris = o => /qris/i.test(o.pay || "");
+    let qrisKodes = [];
+    function hidePaidQris() {
+      qrisKodes = [];
+      $("#qrisBody").innerHTML = "";
+      closeModal("qrisM");
+    }
+    function renderQris() {
+      const list = qrisKodes.map(k => state.orders[k] || window.__lastOrders?.find(o => o.code === k))
+        .filter(o => o && !o.paid && o.status !== -1);
+      if (!list.length) { hidePaidQris(); return; }
+      $("#qrisBody").innerHTML = list.map(o => {
+        const expired = isExpired(o), qr = expired ? "" : qrSrc(o.paymentQrUrl);
+        return `<div style="text-align:center;margin-bottom:18px">
+      <b>${esc(o.storeName)} · ${esc(o.code)}</b>
+      <div class="tot big" style="justify-content:center">${rp(o.total)}</div>
+      ${expired ? `<div class="hint">Batas waktu pembayaran sudah lewat.</div>`
+            : qr ? `<img src="${esc(qr)}" alt="Kode QRIS" style="width:100%;max-width:280px;background:#fff;padding:8px;border-radius:12px">`
+              : `<div class="hint">Toko belum memasang gambar QRIS. Minta kode QRIS ke penjual.</div>`}
+      <div class="qris-timer hint" data-code="${esc(o.code)}">⏱ Sisa waktu bayar: 15:00</div>
+      <div class="hint">${expired ? "Pembatalan otomatis sedang diproses." : "Setelah bayar, tunggu admin mengonfirmasi mutasi QRIS."}</div>
+      ${expired ? "" : `<button type="button" class="btn sm" onclick="waOrder('${esc(o.code)}')">💬 Kabari Penjual</button>`}
+    </div>`;
+      }).join("");
+    }
+    /* ---------- Batas waktu bayar QRIS: 15 menit ---------- */
+    const QRIS_MS = 15 * 60 * 1000;
+    const notifiedExpiredQris = new Set();
+    const isExpired = o => isQris(o) && !o.paid && o.status >= 0 && o.status < 3 &&
+      (o.expired === true || (o.createdAt && (Date.now() - o.createdAt) >= QRIS_MS));
+    const expiringQris = new Set();
+    async function expireQrisOrder(o) {
+      const id = o.code || o.id;
+      if (!id || !user || user.uid !== o.uid || expiringQris.has(id)) return;
+      expiringQris.add(id);
+      try {
+        const orderRef = doc(db, "orders", id);
+        await updateDoc(orderRef, {
+          status: -1,
+          expired: true,
+          cancelReason: "Waktu pembayaran QRIS habis",
+          cancelledAt: Date.now(),
+          cancelledBy: user.uid,
+          cancelledByName: userLabel()
+        });
+        const cur = state.orders[id];
+        if (cur) state.orders[id] = {
+          ...cur, status: -1, expired: true,
+          cancelReason: "Waktu pembayaran QRIS habis", cancelledAt: Date.now(),
+          cancelledBy: user.uid, cancelledByName: userLabel()
+        };
+        updateOrdUI();
+        if ($("#qrisM").classList.contains("on")) renderQris();
+      } catch (err) {
+        toast("Gagal membatalkan QRIS kedaluwarsa: " + (err.code || err.message));
+      } finally {
+        expiringQris.delete(id);
+      }
+    }
+
+    function tickQris() {
+      document.querySelectorAll(".qris-timer").forEach(el => {
+        const o = state.orders[el.dataset.code] || window.__lastOrders?.find(x => x.code === el.dataset.code);
+        if (!o) return;
+        if (isExpired(o)) {
+          if (!notifiedExpiredQris.has(o.code)) {
+            notifiedExpiredQris.add(o.code);
+            toast("Batas pembayaran QRIS habis. Pembatalan sedang diproses.");
+          }
+          if (o.expired !== true) void expireQrisOrder(o);
+          hidePaidQris();
+          return;
+        }
+        const sisa = Math.max(0, Math.ceil((o.createdAt + QRIS_MS - Date.now()) / 1000));
+        el.textContent = "⏱ Sisa waktu bayar: " + Math.floor(sisa / 60) + ":" + String(sisa % 60).padStart(2, "0");
+        el.style.color = sisa <= 15 ? "#dc2626" : "";
+        el.style.fontWeight = "700";
+      });
+    }
+    setInterval(tickQris, 1000);
+    function showQris(kodes) { qrisKodes = kodes; openModal("qrisM"); renderQris(); }
+    function showDone(list) {
+      window.__lastOrders = list;
+      const qris = list.filter(isQris);
+      const bukaQris = () => { if (qris.length) showQris(qris.map(o => o.code)); };
+      Tiket.buka(list, {
+        judul: "Pesananmu Terkirim", waKe: "toko",
+        lanjut: qris.length ? { label: "Bayar QRIS", aksi: bukaQris } : { label: "Lacak Pesanan", aksi: openOrders }
+      });
+    }
+    function showTicket(code) {
+      const o = state.orders[code];
+      if (!o) return;
+      if (isQris(o) && !o.paid && o.status !== -1) {
+        toast("Tiket keluar setelah pembayaran lunas");
+        closeModal("ordM");
+        showQris([code]);
+        return;
+      }
+      Tiket.buka(o, { waKe: "toko" });
+    }
+    function printReceipt() { window.print(); }
+
+    /* ---------- Pelacakan pesanan (real-time) ---------- */
+    function watchOrder(id) {
+      if (!db || unsubs[id]) return;
+      unsubs[id] = onSnapshot(doc(db, "orders", id), snap => {
+        if (!snap.exists()) { state.orders[id] = null; }
+        else {
+          const prev = state.orders[id], cur = { code: snap.id, ...snap.data() };
+          if (prev && prev.status !== cur.status) {
+            if (cur.status === 2) toast("🔔 Pesanan " + id + " dari " + cur.storeName + " sudah siap!");
+            else if (cur.status === -1) toast(cur.cashExpired ? "Pesanan " + id + " dibatalkan: tidak diambil dalam 15 menit setelah siap" : cur.expired ? "Pesanan " + id + " gagal: waktu pembayaran habis" : "Pesanan " + id + " ditolak oleh toko");
+            else toast("Status " + id + ": " + STEPS[cur.status]);
+          }
+          state.orders[id] = cur;
+          if (prev && !prev.paid && cur.paid && cur.status !== -1 && isQris(cur)) {
+            hidePaidQris();
+            closeModal("ordM");
+            Tiket.buka(cur, { judul: "Pembayaran Berhasil ✅", pesan: "Tiket ini bukti pesananmu sudah lunas.", waKe: "toko" });
+          }
+          if (prev && prev.status !== 2 && cur.status === 2 && cur.pay && /tunai|cash/i.test(cur.pay) && cur.type === "ambil") {
+            toast("Pesanan " + id + " siap. Segera ambil dan bayar dalam 15 menit.");
+          }
+        }
+        updateOrdUI();
+        if ($("#qrisM").classList.contains("on")) renderQris();
+      }, () => { });
+    }
+    function updateOrdUI() {
+      const active = state.myIds.filter(id => state.orders[id] && state.orders[id].status >= 0 && state.orders[id].status < 3).length;
+      $("#ordCount").textContent = active;
+      if ($("#ordM").classList.contains("on")) renderOrders();
+    }
+    function canRateMenu(order, productId) {
+      return !!user && order.uid === user.uid && order.paid === true && order.status === 3 &&
+        Array.isArray(order.items) && order.items.some(item => item.pid === productId);
+    }
+    function myMenuRating(productId) {
+      return state.menuReviews.find(review => review.productId === productId && review.buyerUid === user?.uid);
+    }
+    function renderOrders() {
+      const list = state.myIds.map(id => state.orders[id]).filter(Boolean);
+      $("#ordList").innerHTML = list.length ? list.map(o => `<div class="ord">
+    <div class="h"><span>${esc(o.storeName)} · ${esc(o.code)}</span><span>${rp(o.total)}</span></div>
+    <div class="hint">${new Date(o.createdAt).toLocaleString("id-ID")} · ${o.type === "antar" ? "Antar: " + esc(o.place) : "Ambil di kantin"}</div>
+    <ul>${o.items.map(i => {
+        const rating = myMenuRating(i.pid);
+        const rateButton = canRateMenu(o, i.pid) && !rating
+          ? `<button class="btn sm" style="margin:4px 0 4px 6px" data-rate-order="${esc(o.code || o.id)}" data-rate-product="${esc(i.pid)}">Beri Rating</button>`
+          : rating ? `<span class="hint" style="margin-left:6px">${rating.rating}★ diberikan</span>` : "";
+        return `<li>${esc(i.name)} × ${i.qty}${rateButton}</li>`;
+      }).join("")}</ul>
+    ${o.status >= 0 ? `<div class="steps">${STEPS.map((s, i) => `<i class="${i <= o.status ? "on" : ""}"></i>`).join("")}</div><div class="stl">${o.status === 2 ? "🔔 " : ""}${STEPS[o.status]}</div>` : `<div class="stl cx">${o.refundStatus === "refunded" ? "Pesanan dibatalkan setelah pengembalian dana" : o.cashExpired ? "Pesanan tunai dibatalkan: tidak diambil dalam 15 menit setelah siap" : o.expired ? "Gagal: waktu pembayaran QRIS habis (15 menit)" : o.cancelReason ? `Pesanan dibatalkan: ${esc(o.cancelReason)}` : "Ditolak / dibatalkan toko"}</div>`}
+    <div class="hint">Pembayaran: ${esc(o.pay || "")} ${o.paymentDetails ? "· " + esc(o.paymentDetails) : ""}</div>
+    <div class="hint">${o.refundStatus === "refunded" ? "↩️ Pembayaran telah dikembalikan" : o.paid ? "✅ Sudah dibayar" : "Belum dibayar"}</div>
+    ${o.refundStatus === "refunded" ? `<div class="hint">Alasan: ${esc(o.refundReason || "Pengembalian dana oleh admin")}</div>` : o.status === -1 ? "" : isQris(o) && !o.paid
+          ? `<button class="btn pri sm" style="margin-top:8px" onclick="showQris(['${esc(o.code)}'])">📱 Bayar QRIS</button>
+         <div class="hint">🔒 Tiket keluar setelah pembayaran dikonfirmasi lunas.</div>`
+          : `<button class="btn sm" style="margin-top:8px" onclick="showTicket('${esc(o.code)}')">🎫 Lihat Tiket</button>`}
+    ${user && user.uid === o.uid && o.paid === true && o.status === 3
+          ? `<button class="btn pri sm" style="margin:8px 0 0 6px" onclick="openReview('${esc(o.code || o.id)}')">⭐ Beri / Ubah Ulasan</button>`
+          : ""}
+    ${user && user.uid === o.uid && o.status === 0 && o.paid !== true
+          ? `<button class="btn red sm" style="margin:8px 0 0 6px" onclick="cancelMyOrder('${esc(o.code || o.id)}')">Batalkan Pesanan</button>`
+          : ""}
+    ${Array.isArray(o.items) && o.items.length
+          ? `<button class="btn sm" style="margin:8px 0 0 6px" onclick="reorder('${esc(o.code || o.id)}')">↻ Pesan Lagi</button>`
+          : ""}
+  </div>`).join("") : `<div class="empty"><div style="font-size:44px">📋</div>Belum ada pesanan di perangkat ini</div>`;
+    }
+    function setReviewRating(rating) {
+      reviewRating = Math.max(1, Math.min(5, Number(rating) || 1));
+      $("#reviewStars").querySelectorAll("[data-rating]").forEach(button => {
+        const value = Number(button.dataset.rating);
+        button.classList.toggle("on", value <= reviewRating);
+        button.setAttribute("aria-checked", value === reviewRating ? "true" : "false");
+        button.setAttribute("role", "radio");
+      });
+    }
+    function setMenuRating(rating) {
+      menuRating = Math.max(1, Math.min(5, Number(rating) || 1));
+      $("#menuRatingStars").querySelectorAll("[data-menu-rating]").forEach(button => {
+        const value = Number(button.dataset.menuRating);
+        button.classList.toggle("on", value <= menuRating);
+        button.setAttribute("aria-checked", value === menuRating ? "true" : "false");
+        button.setAttribute("role", "radio");
+      });
+    }
+    function setMenuRatingError(message) {
+      const error = $("#menuRatingErr");
+      error.textContent = message || "";
+      error.style.display = message ? "block" : "none";
+    }
+    async function openMenuRating(orderId, productId) {
+      if (!user) { openAuth(); toast("Masuk untuk memberi rating menu"); return; }
+      if (!user.emailVerified) { toast("Verifikasi email sebelum memberi rating"); return; }
+      const order = state.orders[orderId] || Object.values(state.orders).find(item => item && item.code === orderId);
+      if (!order || !canRateMenu(order, productId)) {
+        toast("Rating hanya tersedia untuk menu dari pesanan lunas dan selesai");
+        return;
+      }
+      const item = order.items.find(entry => entry.pid === productId);
+      if (!item) { toast("Menu ini tidak ditemukan di pesanan"); return; }
+      try {
+        const reviewId = productId + "_" + user.uid;
+        const snapshot = await getDoc(doc(db, "menuReviews", reviewId));
+        const existing = snapshot.exists() ? snapshot.data() : null;
+        if (existing) {
+          toast("Rating menu sudah diberikan dan tidak dapat diubah");
+          return;
+        }
+        activeMenuRating = { order, productId, item, existing };
+        menuRating = Number.isInteger(existing && existing.rating) ? existing.rating : 5;
+        $("#menuRatingInfo").textContent = item.name + " · " + order.storeName;
+        $("#menuRatingSubmit").textContent = existing ? "Simpan Rating" : "Kirim Rating";
+        setMenuRatingError("");
+        setMenuRating(menuRating);
+        openModal("menuRatingM");
+      } catch (err) {
+        toast("Gagal memuat rating menu: " + (err.code || err.message));
+      }
+    }
+    function closeMenuRating(force) {
+      if ($("#menuRatingSubmit").disabled && !force) { toast("Tunggu proses penyimpanan rating selesai"); return; }
+      activeMenuRating = null;
+      closeModal("menuRatingM");
+    }
+    async function submitMenuRating() {
+      const active = activeMenuRating;
+      if (!active || !user || !canRateMenu(active.order, active.productId)) {
+        setMenuRatingError("Rating hanya tersedia untuk menu dari pesanan lunas dan selesai.");
+        return;
+      }
+      if (active.existing) {
+        setMenuRatingError("Rating sudah diberikan dan tidak dapat diubah.");
+        return;
+      }
+      const button = $("#menuRatingSubmit");
+      button.disabled = true;
+      button.textContent = "Menyimpan…";
+      setMenuRatingError("");
+      try {
+        const now = Date.now();
+        const reviewId = active.productId + "_" + user.uid;
+        const savedReview = {
+          productId: active.productId,
+          storeId: active.order.storeId,
+          buyerUid: user.uid,
+          rating: menuRating,
+          orderId: active.order.code || active.order.id,
+          item: active.item,
+          createdAt: Number.isFinite(active.existing && active.existing.createdAt)
+            ? active.existing.createdAt
+            : now,
+          updatedAt: now
+        };
+        await setDoc(doc(db, "menuReviews", reviewId), savedReview);
+        const index = state.menuReviews.findIndex(review => review.id === reviewId);
+        const localReview = { id: reviewId, ...savedReview };
+        if (index >= 0) state.menuReviews[index] = localReview;
+        else state.menuReviews.push(localReview);
+        renderProducts();
+        renderPublicReviews();
+        renderOrders();
+        closeMenuRating(true);
+        toast(active.existing ? "Rating menu diperbarui" : "Rating menu dikirim");
+      } catch (err) {
+        setMenuRatingError("Gagal menyimpan rating: " + (err.code || err.message));
+      } finally {
+        button.disabled = false;
+        button.textContent = active.existing ? "Simpan Rating" : "Kirim Rating";
+      }
+    }
+    function setReviewError(message) {
+      const error = $("#reviewErr");
+      error.textContent = message || "";
+      error.style.display = message ? "block" : "none";
+    }
+    async function openReview(orderId) {
+      const order = state.orders[orderId] || Object.values(state.orders).find(item => item.code === orderId);
+      if (!order || order.paid !== true || order.status !== 3) { toast("Ulasan hanya tersedia untuk pesanan lunas dan selesai"); return; }
+      if (!user) { openAuth(); toast("Masuk dengan akun pembeli untuk memberi ulasan"); return; }
+      if (user.uid !== order.uid) { toast("Hanya akun pemesan yang dapat memberi ulasan"); return; }
+      try {
+        const reviewId = order.code || order.id;
+        const snap = await getDoc(doc(db, "reviews", reviewId));
+        const existing = snap.exists() ? snap.data() : null;
+        if (existing && existing.buyerUid !== user.uid) { toast("Ulasan ini bukan milik akunmu"); return; }
+        activeReviewOrder = order;
+        reviewOriginal = existing;
+        reviewRating = Number.isInteger(existing && existing.rating) ? existing.rating : 5;
+        $("#reviewOrderInfo").textContent = order.storeName + " · " + reviewId;
+        $("#reviewText").value = existing && typeof existing.text === "string" ? existing.text : "";
+        $("#reviewSubmit").textContent = existing ? "Simpan Perubahan" : "Kirim Ulasan";
+        $("#reviewDelete").style.display = existing ? "block" : "none";
+        setReviewError("");
+        setReviewRating(reviewRating);
+        openModal("reviewM");
+      } catch (err) {
+        toast("Gagal memuat ulasan: " + (err.code || err.message));
+      }
+    }
+    function closeReview(force) {
+      if ($("#reviewSubmit").disabled && !force) { toast("Tunggu proses penyimpanan ulasan selesai"); return; }
+      activeReviewOrder = null; reviewOriginal = null;
+      closeModal("reviewM");
+    }
+    async function submitReview(event) {
+      event.preventDefault();
+      const order = activeReviewOrder;
+      if (!order || !user || user.uid !== order.uid || order.paid !== true || order.status !== 3) {
+        setReviewError("Pesanan ini tidak memenuhi syarat untuk diulas.");
+        return;
+      }
+      const text = $("#reviewText").value.trim();
+      if (!text) {
+        setReviewError("Tulis ulasan terlebih dahulu.");
+        return;
+      }
+      const button = $("#reviewSubmit"), originalLabel = button.textContent, form = $("#reviewForm");
+      const editing = !!reviewOriginal;
+      const createdAt = Number.isFinite(reviewOriginal && reviewOriginal.createdAt) ? reviewOriginal.createdAt : Date.now();
+      const reviewId = order.code || order.id;
+      Array.from(form.elements).forEach(control => control.disabled = true);
+      button.textContent = "Mengirim ulasan…";
+      setReviewError("");
+      try {
+        const now = Date.now();
+        const reviewRef = doc(db, "reviews", reviewId);
+        await setDoc(reviewRef, {
+          orderId: reviewId,
+          storeId: order.storeId,
+          storeName: order.storeName,
+          buyerUid: user.uid,
+          buyerName: order.name,
+          rating: reviewRating,
+          text,
+          createdAt,
+          updatedAt: now
+        });
+        closeReview(true);
+        toast(editing ? "Ulasan berhasil diperbarui" : "Ulasan berhasil dikirim");
+      } catch (err) {
+        setReviewError("Gagal menyimpan ulasan: " + (err.code || err.message));
+      } finally {
+        Array.from(form.elements).forEach(control => control.disabled = false);
+        button.textContent = editing ? "Simpan Perubahan" : originalLabel;
+      }
+    }
+    async function deleteReview() {
+      const order = activeReviewOrder;
+      if (!order || !reviewOriginal || !user || user.uid !== order.uid || order.paid !== true || order.status !== 3) {
+        setReviewError("Ulasan ini tidak dapat dihapus.");
+        return;
+      }
+      if (!confirm("Hapus ulasan ini? Tindakan ini tidak dapat dibatalkan.")) return;
+      const button = $("#reviewDelete"), form = $("#reviewForm");
+      Array.from(form.elements).forEach(control => control.disabled = true);
+      button.textContent = "Menghapus…";
+      setReviewError("");
+      try {
+        await deleteDoc(doc(db, "reviews", order.code || order.id));
+        closeReview(true);
+        toast("Ulasan berhasil dihapus");
+      } catch (err) {
+        setReviewError("Gagal menghapus ulasan: " + (err.code || err.message));
+      } finally {
+        Array.from(form.elements).forEach(control => control.disabled = false);
+        button.textContent = "Hapus Ulasan";
+      }
+    }
+    function clearOrderHistory() {
+      const hapus = state.myIds.filter(id => {
+        const o = state.orders[id];
+        return o && (o.status === 3 || o.status === -1);
+      });
+      if (!hapus.length) { toast("Belum ada riwayat pesanan selesai untuk dihapus"); return; }
+      if (!confirm("Hapus " + hapus.length + " riwayat selesai/dibatalkan dari perangkat ini? Pesanan aktif dan data di toko tidak akan dihapus.")) return;
+      const ids = new Set(hapus);
+      hapus.forEach(id => {
+        hiddenOrderIds.add(id);
+        if (unsubs[id]) { unsubs[id](); delete unsubs[id]; }
+        delete state.orders[id];
+      });
+      state.myIds = state.myIds.filter(id => !ids.has(id));
+      save("ks_hidden_orders", [...hiddenOrderIds]);
+      save("ks_orders", state.myIds);
+      updateOrdUI();
+      toast("Riwayat selesai berhasil dihapus dari perangkat ini");
+    }
+    function openOrders() { renderOrders(); openModal("ordM"); }
+    async function cancelMyOrder(orderId) {
+      const order = state.orders[orderId];
+      if (!order || order.uid !== user?.uid) { toast("Pesanan ini tidak dapat dibatalkan"); return; }
+      if (order.status !== 0 || order.paid === true) { toast("Pesanan hanya dapat dibatalkan sebelum diproses"); return; }
+      if (!confirm("Batalkan pesanan ini?")) return;
+      try {
+        await updateDoc(doc(db, "orders", orderId), {
+          status: -1,
+          cancelReason: "Dibatalkan pembeli",
+          cancelledAt: Date.now(),
+          cancelledBy: user.uid,
+          cancelledByName: userLabel()
+        });
+        toast("Pesanan berhasil dibatalkan");
+      } catch (err) {
+        toast("Gagal membatalkan pesanan: " + (err.code || err.message));
+      }
+    }
+    function trackById(e) {
+      e.preventDefault(); const id = $("#trackId").value.trim().toUpperCase(); if (!id) return;
+      if (!configured) { toast("Firebase belum diatur"); return; }
+      if (hiddenOrderIds.delete(id)) save("ks_hidden_orders", [...hiddenOrderIds]);
+      if (!state.myIds.includes(id)) { state.myIds.unshift(id); save("ks_orders", state.myIds); }
+      watchOrder(id); $("#trackId").value = ""; setTimeout(() => { if (!state.orders[id]) { toast("Nomor pesanan tidak ditemukan"); state.myIds = state.myIds.filter(x => x !== id); save("ks_orders", state.myIds); } }, 1800);
+    }
+
+    /* ---------- Bantuan ---------- */
+    function waContact() { window.open("https://wa.me/" + K.waNumber + "?text=" + encodeURIComponent("Halo " + K.nama + ", saya ingin bertanya."), "_blank"); }
+    function toggleChat() {
+      openModal("chatM");
+      if (!$("#chatLog").children.length) botSay("Halo! 👋 Saya asisten " + K.nama + ". Mau tanya cara memesan, pembayaran, atau status pesanan?");
+    }
+    function botSay(t) { const d = document.createElement("div"); d.className = "msg b"; d.textContent = t; $("#chatLog").appendChild(d); $("#chatLog").scrollTop = 1e5; return d; }
+    function botSayWhatsApp(t) {
+      const d = document.createElement("div");
+      d.className = "msg b";
+      d.append(document.createTextNode(t + " "));
+      const link = document.createElement("a");
+      link.href = "https://wa.me/" + K.waNumber + "?text=" + encodeURIComponent("Halo, saya mengalami gangguan/error pada sistem Kantin Polsri.");
+      link.target = "_blank";
+      link.rel = "noopener";
+      link.textContent = "Hubungi WhatsApp 083178089019";
+      link.style.color = "#0F2E26";
+      link.style.fontWeight = "700";
+      d.appendChild(link);
+      $("#chatLog").appendChild(d);
+      $("#chatLog").scrollTop = 1e5;
+      return d;
+    }
+    const CHAT_FALLBACK = "Saya belum yakin maksud pertanyaanmu. Sebutkan nama menu, kode pesanan seperti KS-XXXXXX, atau tanyakan cara pesan, pembayaran, stok, jam buka, atau lokasi.";
+    const SYSTEM_ERROR_REPLY = "Jika sistem mengalami error atau gangguan, langsung hubungi saya melalui WhatsApp:";
+    const chatHistory = [];
+    const chatContext = { productId: null, storeId: null, orderCode: null };
+    const normalizeChat = text => String(text || "").toLowerCase()
+      .normalize("NFD").replace(/[\u0300-\u036f]/g, "")
+      .replace(/[^a-z0-9]+/g, " ").trim();
+    const chatHas = (text, words) => words.some(word => text.includes(normalizeChat(word)));
+    function findChatProduct(text) {
+      const q = normalizeChat(text);
+      const matches = state.products
+        .filter(p => p && p.name)
+        .map(p => ({ p, name: normalizeChat(p.name) }))
+        .filter(x => x.name && (q.includes(x.name) || x.name.includes(q)))
+        .sort((a, b) => b.name.length - a.name.length);
+      return matches[0]?.p || null;
+    }
+    function findChatStore(text) {
+      const q = normalizeChat(text);
+      return state.stores
+        .filter(s => s && s.name)
+        .map(s => ({ s, name: normalizeChat(s.name) }))
+        .filter(x => x.name && (q.includes(x.name) || x.name.includes(q)))
+        .sort((a, b) => b.name.length - a.name.length)[0]?.s || null;
+    }
+    function chatOrderStatus(o) {
+      if (!o) return "Pesanan tidak ditemukan";
+      if (o.status === -1) return o.expired ? "Dibatalkan karena waktu pembayaran QRIS habis" : "Dibatalkan";
+      if (o.status === 0) return "Diterima dan menunggu proses toko";
+      if (o.status === 1) return "Sedang dimasak";
+      if (o.status === 2) return o.type === "antar" ? "Siap diantar" : "Siap diambil";
+      if (o.status === 3) return "Selesai";
+      return "Status belum diketahui";
+    }
+    function chatOrderAnswer(code) {
+      const order = state.orders[code] || Object.values(state.orders).find(o => o && o.code === code);
+      if (!order) return "Kode " + code + " belum ada di perangkat ini. Buka “Pesanan Saya” atau gunakan fitur lacak dengan kode tersebut.";
+      chatContext.orderCode = code;
+      return "Pesanan " + code + ": " + chatOrderStatus(order) +
+        ". Pembayaran " + (order.pay || "tidak diketahui") + " — " +
+        (order.paid ? "lunas." : "belum lunas.") +
+        (order.status === 2 ? " Segera ambil atau tunggu pengantaran sesuai pilihanmu." : "");
+    }
+    function chatProductAnswer(product, question) {
+      const store = getS(product.storeId);
+      const available = product.available !== false && Number(product.stock) > 0 && store && store.open !== false;
+      const askPrice = chatHas(question, ["harga", "berapa", "biaya"]);
+      const askStock = chatHas(question, ["stok", "tersedia", "habis", "sisa"]);
+      const details = [];
+      if (askPrice || !askStock) details.push("Harga " + rp(product.price));
+      if (askStock || !askPrice) details.push(available
+        ? "tersedia, stok " + Number(product.stock) + " porsi"
+        : "saat ini tidak tersedia");
+      return product.name + " dari " + (store?.name || "toko") + ": " + details.join("; ") + ".";
+    }
+    function chatReply(question) {
+      const q = normalizeChat(question);
+      if (!q) return "Tulis pertanyaan yang ingin kamu tanyakan.";
+      if (chatHas(q, [
+        "error sistem", "sistem error", "sistem eror", "gangguan sistem", "ganguan sistem",
+        "sistem bermasalah", "aplikasi error", "website error", "bug", "fitur rusak",
+        "tidak berfungsi", "tidak bekerja", "loading terus", "pembayaran gagal",
+        "bayar gagal", "qris gagal", "checkout gagal", "pesanan gagal",
+        "menu tidak muncul", "halaman tidak muncul", "keranjang error"
+      ])) return SYSTEM_ERROR_REPLY;
+      const orderCodeMatch = question.toUpperCase().match(/\bKS-[ABCDEFGHJKMNPQRSTUVWXYZ23456789]{6}\b/);
+      if (orderCodeMatch) return chatOrderAnswer(orderCodeMatch[0]);
+
+      const product = findChatProduct(q) || (chatContext.productId && getP(chatContext.productId));
+      const store = findChatStore(q) || (chatContext.storeId && getS(chatContext.storeId));
+      if (product && chatHas(q, ["harga", "berapa", "stok", "tersedia", "habis", "sisa", "menu", "makanan", "minuman"])) {
+        chatContext.productId = product.id;
+        if (store) chatContext.storeId = store.id;
+        return chatProductAnswer(product, q);
+      }
+      if (store && chatHas(q, ["buka", "tutup", "jam", "operasional", "status toko"])) {
+        chatContext.storeId = store.id;
+        const mode = store.mode || (store.open !== false ? "buka" : "tutup");
+        if (mode === "buka" && store.open !== false) return store.name + " sedang buka. Jadwal kantin umum: Senin–Sabtu pukul 06.30–16.00.";
+        if (mode === "istirahat") return store.name + " sedang istirahat.";
+        return store.name + " sedang tutup.";
+      }
+      if (chatHas(q, ["menu apa", "ada menu", "menu tersedia", "pilihan menu"])) {
+        const source = state.store === "all" ? state.products : state.products.filter(p => p.storeId === state.store);
+        const available = source.filter(p => p.available !== false && Number(p.stock) > 0).slice(0, 6);
+        if (!available.length) return "Saat ini belum ada menu tersedia pada pilihan toko ini.";
+        return "Menu tersedia: " + available.map(p => p.name + " (" + rp(p.price) + ")").join(", ") + ".";
+      }
+      if (chatHas(q, ["lacak", "status pesanan", "pesanan saya", "pesanan ku", "dimana pesanan"])) {
+        const active = Object.values(state.orders).filter(o => o && o.status >= 0 && o.status < 3);
+        if (!active.length) return "Belum ada pesanan aktif di perangkat ini. Klik “Pesanan Saya” untuk melihat riwayat atau lacak dengan kode pesanan.";
+        if (active.length === 1) return chatOrderAnswer(active[0].code || active[0].id);
+        return "Ada " + active.length + " pesanan aktif: " + active.slice(0, 4)
+          .map(o => (o.code || o.id) + " — " + chatOrderStatus(o)).join("; ") + ".";
+      }
+      if (chatHas(q, ["bayar", "pembayaran", "qris", "tunai", "cash", "transfer", "e wallet"])) {
+        if (chatHas(q, ["qris", "scan", "kode qr"])) return "Pilih QRIS saat checkout, scan kode yang ditampilkan, lalu tunggu admin memeriksa mutasi dan mengonfirmasi pesanan.";
+        if (chatHas(q, ["tunai", "cash", "bayar ditempat", "bayar di tempat"])) return "Jika toko menyediakan Bayar di Tempat, pilih metode itu saat checkout. Pembayaran dilakukan saat pesanan diambil atau diterima.";
+        return "Metode pembayaran tersedia ditampilkan saat checkout. QRIS memerlukan konfirmasi admin setelah mutasi masuk; Bayar di Tempat dibayar saat pesanan diterima.";
+      }
+      if (chatHas(q, ["batal", "batalkan", "cancel"])) return "Pesanan hanya bisa dibatalkan pembeli sebelum diproses dan belum lunas. Buka “Pesanan Saya”, lalu pilih Batalkan pada pesanan yang memenuhi syarat.";
+      if (chatHas(q, ["cara pesan", "cara beli", "bagaimana pesan", "bagaimana beli", "order"])) return "Cara pesan: pilih toko → pilih menu → tambah ke keranjang → Checkout → isi nama dan WhatsApp → pilih metode pembayaran → Pesan Sekarang.";
+      if (chatHas(q, ["voucher", "diskon", "promo", "kode voucher"])) return "Masukkan kode voucher di kolom voucher saat checkout. Diskon dihitung otomatis sebelum pesanan dikirim.";
+      if (chatHas(q, ["antar", "meja", "kelas", "vip", "ambil sendiri"])) return "Pilih “Antar ke meja” saat checkout dan pilih meja 1–30 atau VIP 1–10. Untuk ambil sendiri, pilih “Ambil di kantin”.";
+      if (chatHas(q, ["jam buka", "jam tutup", "jam operasional", "kantin buka"])) return "Kantin buka Senin–Sabtu pukul 06.30–16.00. Toko tertentu dapat menutup atau istirahat sendiri.";
+      if (chatHas(q, ["lokasi", "dimana", "alamat", "letak", "di mana"])) return "Kantin berada di lingkungan Polsri. Untuk lokasi pasti atau petunjuk masuk, hubungi pengelola melalui WhatsApp.";
+      if (chatHas(q, ["akun", "login", "masuk", "sandi", "password", "logout", "keluar"])) return "Klik “Masuk” di bagian atas untuk login atau daftar dengan email dan kata sandi.";
+      if (chatHas(q, ["jual", "penjual", "daftar toko", "buka toko", "berjualan"])) return "Halaman ini untuk pembeli memesan makanan. Untuk daftar toko atau bantuan penjual, hubungi pengelola melalui WhatsApp.";
+      if (chatHas(q, ["kontak", "whatsapp", "wa", "hubungi", "nomor"])) return "Gunakan tombol WhatsApp di bagian bawah halaman untuk menghubungi pengelola.";
+      if (chatHas(q, ["halo", "hai", "hello", "selamat pagi", "selamat siang", "selamat sore"])) return "Halo! 😊 Saya bisa membantu soal menu, stok, cara pesan, pembayaran, lokasi, atau status pesanan.";
+      if (chatHas(q, ["terima kasih", "makasih", "thanks"])) return "Sama-sama 😊";
+      return CHAT_FALLBACK;
+    }
+    function buildAiChatContext() {
+      return {
+        kantinName: K.nama,
+        products: state.products.slice(0, 30).map(p => ({
+          name: p.name,
+          price: p.price,
+          stock: p.stock,
+          available: p.available !== false,
+          category: p.cat,
+          description: p.desc,
+          store: getS(p.storeId)?.name || ""
+        })),
+        stores: state.stores.slice(0, 20).map(s => ({
+          name: s.name,
+          open: s.open !== false,
+          mode: s.mode || "",
+          address: s.address || ""
+        })),
+        orders: Object.values(state.orders).slice(0, 8).map(o => ({
+          code: o.code || o.id,
+          status: chatOrderStatus(o),
+          paid: o.paid === true,
+          delivery: o.type === "antar" ? "Antar ke meja" : "Ambil di kantin",
+          place: o.place || ""
+        }))
+      };
+    }
+    async function askCloudflareAi(question) {
+      const url = String(window.CLOUDFLARE_AI_URL || "").trim();
+      if (!url) throw new Error("URL Cloudflare AI belum diatur.");
+      let response;
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 20000);
+      try {
+        response = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            question,
+            context: buildAiChatContext(),
+            history: chatHistory.slice(-6)
+          }),
+          signal: controller.signal
+        });
+      } catch (err) {
+        if (err?.name === "AbortError") throw new Error("AI terlalu lama menjawab. Coba lagi.");
+        throw new Error("Tidak dapat terhubung ke layanan AI.");
+      } finally {
+        clearTimeout(timeout);
+      }
+      let payload;
+      try {
+        payload = await response.json();
+      } catch {
+        throw new Error("Respons AI tidak dapat dibaca.");
+      }
+      if (!response.ok) {
+        throw new Error(payload?.error || "Layanan AI sedang tidak tersedia.");
+      }
+      const reply = String(payload?.reply || "").trim();
+      if (!reply) throw new Error("AI tidak menghasilkan jawaban.");
+      return reply;
+    }
+    async function sendChat(e) {
+      e.preventDefault(); const v = $("#chatIn").value.trim(); if (!v) return;
+      const d = document.createElement("div"); d.className = "msg u"; d.textContent = v; $("#chatLog").appendChild(d); $("#chatIn").value = "";
+      const ruleAnswer = chatReply(v);
+      if (ruleAnswer !== CHAT_FALLBACK) {
+        setTimeout(() => ruleAnswer === SYSTEM_ERROR_REPLY ? botSayWhatsApp(ruleAnswer) : botSay(ruleAnswer), 400);
+        chatHistory.push({ role: "user", text: v }, { role: "assistant", text: ruleAnswer });
+        return;
+      }
+      const loading = botSay("Sedang menjawab...");
+      try {
+        const reply = await askCloudflareAi(v);
+        loading.remove();
+        botSay(reply);
+        chatHistory.push({ role: "user", text: v }, { role: "assistant", text: reply });
+      } catch (err) {
+        loading.remove();
+        console.error("Customer service AI:", err);
+        botSay("Maaf, layanan AI sedang tidak tersedia. Silakan coba lagi atau hubungi pengelola melalui WhatsApp.");
+        toast("AI belum dapat menjawab: " + (err.message || "kesalahan koneksi"));
+      }
+    }
+
+    $("#formCari").addEventListener("submit", e => {
+      e.preventDefault();
+      state.q = $("#cariTeks").value;
+      state.cat = $("#cariKat").value;
+      renderCats();
+      renderProducts();
+      $("#menu").scrollIntoView({ behavior: "smooth" });
+    });
+    $("#cariKat").addEventListener("change", () => {
+      state.cat = $("#cariKat").value;
+      renderCats();
+      renderProducts();
+    });
+    $("#reviewStars").addEventListener("click", event => {
+      const button = event.target.closest("[data-rating]");
+      if (button) setReviewRating(Number(button.dataset.rating));
+    });
+    $("#menuRatingStars").addEventListener("click", event => {
+      const button = event.target.closest("[data-menu-rating]");
+      if (button) setMenuRating(Number(button.dataset.menuRating));
+    });
+    $("#reviewFilter").addEventListener("change", renderPublicReviews);
+    $("#ordList").addEventListener("click", event => {
+      const button = event.target.closest("[data-rate-order][data-rate-product]");
+      if (button) openMenuRating(button.dataset.rateOrder, button.dataset.rateProduct);
+    });
+    Object.assign(window, { openAuth, closeAuth, setAuthMode, submitAuth, resetPass, resendVerification, checkEmailVerification, logout, state, renderProducts, addToCart, chgQty, openCart, closeCart, clearCart, reorder, cancelMyOrder, applyVoucher, startCheckout, toggleType, placeOrder, openOrders, trackById, clearOrderHistory, openReview, closeReview, submitReview, deleteReview, openMenuRating, closeMenuRating, submitMenuRating, showTicket, showQris, toggleChat, sendChat, waContact, waOrder, showPayDetails, printReceipt, openModal, closeModal });
+    renderAll(); startFirebase(); updateOrdUI();
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => navigator.serviceWorker.register("./sw.js").catch(() => { }));
+    }
+  </script>
+  <script src="animasi.js"></script>
+  <script src="elemen.js"></script>
+</body>
+
+</html>
